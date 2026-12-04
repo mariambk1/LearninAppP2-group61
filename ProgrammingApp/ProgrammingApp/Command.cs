@@ -8,7 +8,7 @@ public interface ICommand
 
 public class MoveCommand : ICommand
 {
-    public int Steps{get;}
+    public int Steps { get; }
 
     public MoveCommand(int steps)
     {
@@ -20,11 +20,11 @@ public class MoveCommand : ICommand
         {
             player.Move(1);
         }
-       
+
         trace.Add($"Move {Steps}");
     }
 
-    public String ToString()
+    public override string ToString()
     {
         return ($"Move {Steps}");
     }
@@ -53,7 +53,7 @@ public class TurnCommand : ICommand
         }
     }
 
-    public String ToString()
+    public override string ToString()
     {
         return ($"Turn {Direction}");
     }
@@ -61,8 +61,8 @@ public class TurnCommand : ICommand
 
 public class RepeatCommand : ICommand
 {
-    public int Times{get;}
-    public List<ICommand> Commands{get;}
+    public int Times { get; }
+    public List<ICommand> Commands { get; }
 
     public RepeatCommand(int times, List<ICommand> commands)
     {
@@ -71,7 +71,7 @@ public class RepeatCommand : ICommand
     }
     public void Execute(Player player, List<string> trace)
     {
-         for (int i = 0; i < Times; i++)
+        for (int i = 0; i < Times; i++)
         {
             foreach (ICommand command in Commands)
             {
@@ -80,7 +80,7 @@ public class RepeatCommand : ICommand
         }
     }
 
-    public string ToString()
+    public override string ToString()
     {
         return ($"Repeat {Times}");
     }

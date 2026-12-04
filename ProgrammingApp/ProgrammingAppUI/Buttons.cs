@@ -32,7 +32,7 @@ namespace ProgrammingAppUI
             this.Size = new Size(200, 80);
 
             this.MouseEnter += (sender, e) => { this.Cursor = Cursors.Hand; this.BackColor = Color.RoyalBlue; };
-            this.MouseLeave += (sender, e) => this.BackColor = Color.DodgerBlue; 
+            this.MouseLeave += (sender, e) => this.BackColor = Color.DodgerBlue;
 
         }
     }

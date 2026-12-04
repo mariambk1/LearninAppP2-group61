@@ -2,9 +2,9 @@
 
 public class Metrics
 {
-    public int CommandCount{get; set;}
-    public int MaxNestingLevel{get; set;}
-    public int RepeatCount{get; set;}
+    public int CommandCount { get; set; }
+    public int MaxNestingLevel { get; set; }
+    public int RepeatCount { get; set; }
 
     public Metrics(IEnumerable<ICommand> commands)
     {
@@ -14,11 +14,11 @@ public class Metrics
     private void CalculateCommands(IEnumerable<ICommand> commands, int nestingLevel)
     {
         foreach (ICommand command in commands)
-        {   
+        {
             CommandCount++;
 
             if (command is RepeatCommand repeatCommand)
-            {   
+            {
                 RepeatCount++;
 
                 int childLevel = nestingLevel + 1;

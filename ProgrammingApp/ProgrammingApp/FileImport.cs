@@ -46,7 +46,7 @@ public class FileImport : IProgramImport
             }
 
             int spaces = 0;
-            int indentation = 4; 
+            int indentation = 4;
 
             int nesting = 0;
 
@@ -125,7 +125,7 @@ public class FileImport : IProgramImport
             }
             else if (command.StartsWith("RepeatUntil "))
             {
-                string conditionName= command.Substring(12);
+                string conditionName = command.Substring(12);
 
                 if (!Enum.TryParse(conditionName, out RepeatUntilCondition condition))
                 {

@@ -11,7 +11,7 @@ namespace ProgrammingAppUI
 
         public GridUI()
         {
-            this.BackColor = Color.FromArgb(82,82,82);
+            this.BackColor = Color.FromArgb(82, 82, 82);
             this.ResizeRedraw = true;
         }
         public void SetGrid(Grid grid)

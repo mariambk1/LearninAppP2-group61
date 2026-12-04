@@ -59,7 +59,7 @@ namespace ProgrammingAppUI
                 }
             }
         }
-        public  CommandProgram ParseProgramText(string rawText)
+        public CommandProgram ParseProgramText(string rawText)
         {
             string[] lines = rawText.Split(new[] { "\r\n", "\r", "\n" }, StringSplitOptions.None);
 

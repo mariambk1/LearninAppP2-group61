@@ -5,7 +5,7 @@ namespace ProgrammingApp;
 public class CommandProgram
 {
     public string Name { get; }
-    public List<ICommand> Commands {get;}
+    public List<ICommand> Commands { get; }
 
     public CommandProgram(string name, List<ICommand> commands)
     {
@@ -13,7 +13,7 @@ public class CommandProgram
         Commands = commands.ToList();
     }
 
-    public void RunProgram(Grid grid)
+    public void Execute(Grid grid)
     {
         Player player = grid.GetPlayer();
         List<string> trace = grid.GetTrace();

@@ -20,13 +20,13 @@ public class Player
             int y = position.Y;
 
             if (direction == Direction.North)
-                y --;
+                y--;
             else if (direction == Direction.East)
-                x ++;
+                x++;
             else if (direction == Direction.South)
-                y ++;
+                y++;
             else if (direction == Direction.West)
-                x --;
+                x--;
 
             if (grid != null && grid.HasExercise())
             {

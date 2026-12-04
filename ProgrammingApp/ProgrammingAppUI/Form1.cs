@@ -45,7 +45,7 @@ namespace ProgrammingAppUI
             this.Controls.Add(programEditor);
 
             runButton = new();
-            runButton.Click += RunButton_Click; 
+            runButton.Click += RunButton_Click;
             this.Controls.Add(runButton);
 
             metricsButton = new();
@@ -147,13 +147,13 @@ namespace ProgrammingAppUI
             CommandProgram currentProgram = programEditor.ParseProgramText(programEditor.Text);
             grid.GetTrace().Clear();
             traceOutput.Clear();
-            currentProgram.RunProgram(grid);
+            currentProgram.Execute(grid);
 
             traceOutput.Text = string.Join(Environment.NewLine, grid.GetTrace()) + Environment.NewLine + Environment.NewLine + grid.GetFinalState();
 
             grid.StartAnimation();
             animationTimer.Start();
-            
+
             gridUI.Invalidate();
         }
 

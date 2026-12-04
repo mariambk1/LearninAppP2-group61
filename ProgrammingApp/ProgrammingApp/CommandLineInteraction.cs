@@ -42,7 +42,7 @@
                 if (action == "1")
                 {
                     var grid = new Grid();
-                    program.RunProgram(grid);
+                    program.Execute(grid);
 
                     foreach (string step in grid.GetTrace())
                         Console.WriteLine(step);

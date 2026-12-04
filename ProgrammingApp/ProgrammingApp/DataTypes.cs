@@ -11,8 +11,8 @@ public class Position
         Y = y;
     }
 
-    // geeft een string van de positie van de player
-    public string ToString()
+    // returns the position of the player as text
+    public override string ToString()
     {
         string posString = $"End state ({X}, {Y})";
         return posString;
