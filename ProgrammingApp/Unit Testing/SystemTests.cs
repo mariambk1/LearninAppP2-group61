@@ -11,7 +11,7 @@ public class SystemTests
         return path;
     }
 
-    // US1: As a student I want to import a program from a text file and run it,
+    // User story 1: As a user I want to import a program from a text file and run it,
     // to see where my character ends.
     [Fact]
     public void ImportAndRunProgram()
@@ -26,7 +26,7 @@ public class SystemTests
         Assert.Equal((0, 0), (grid.GetPlayer().position.X, grid.GetPlayer().position.Y));
     }
 
-    // US2: As a student I want a clear error when my file is wrong, so I can fix it.
+    // User story 2: As a user I want a clear error when my file is wrong, so I can fix it.
     [Fact]
     public void InvalidFileHasLineNumber()
     {
@@ -38,7 +38,7 @@ public class SystemTests
         Assert.Contains("line 3", exception.Message);
     }
 
-    // US3: As a student I want to see the metrics of my program.
+    // User story 3: As a user I want to see the metrics of my program.
     [Fact]
     public void ImportedProgramMetrics()
     {
@@ -56,7 +56,7 @@ public class SystemTests
         Assert.Equal(2, metrics.RepeatCount);
     }
 
-    // US4: As a student I want to solve an exercise by reaching the target.
+    // User story 4: As a user I want to solve an exercise by reaching the target.
     [Fact]
     public void ReachingTargetSolvesExercise()
     {
@@ -70,7 +70,7 @@ public class SystemTests
         Assert.True(grid.IsSuccessful());
     }
 
-    // US5: As a student I want to be told when my program runs into a wall.
+    // User story 5: As a user I want to be told when my program runs into a wall.
     [Fact]
     public void WallErrorKeepsTrace()
     {
@@ -89,7 +89,7 @@ public class SystemTests
         Assert.False(grid.IsSuccessful());
     }
 
-    // US6: As a student I want a loop that stops at a wall,
+    // User story 6: As a user I want a loop that stops at a wall,
     // so I don't have to count steps.
     [Fact]
     public void RepeatUntilWallStops()

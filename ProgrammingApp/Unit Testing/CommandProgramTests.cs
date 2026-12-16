@@ -19,7 +19,7 @@ public class CommandProgramTests
             new MoveCommand(2)
         });
 
-        program.RunProgram(grid);
+        program.Execute(grid);
 
         Assert.Equal((7,-3), (player.position.X, player.position.Y));
     }
@@ -39,7 +39,7 @@ public class CommandProgramTests
             })
         });
 
-        program.RunProgram(grid);
+        program.Execute(grid);
 
         Assert.Equal((0,0), (player.position.X, player.position.Y));
     }
@@ -63,7 +63,7 @@ public class CommandProgramTests
             })
         });
 
-        program.RunProgram(grid);
+        program.Execute(grid);
 
         Assert.Equal((4,0), (player.position.X, player.position.Y));
     }
