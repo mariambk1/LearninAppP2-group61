@@ -16,7 +16,7 @@ public class PlayerTests
     public void ValidMovement(Direction direction, int steps, int expectedPosX, int expectedPosY)
     {
         Player player = new();
-        player.Direction = direction;
+        player.direction = direction;
         player.Move(steps);
         var resultX = player.Position.X;
         var resultY = player.Position.Y;
@@ -32,10 +32,10 @@ public class PlayerTests
     public void ValidTurnLeft(Direction direction, Direction expectedDirection)
     {
         Player player = new();
-        player.Direction = direction;
+        player.direction = direction;
         player.TurnLeft();
 
-        Assert.Equal(expectedDirection, player.Direction);
+        Assert.Equal(expectedDirection, player.direction);
     }
 
     [Theory]
@@ -46,9 +46,9 @@ public class PlayerTests
     public void ValidTurnRight(Direction direction, Direction expectedDirection)
     {
         Player player = new();
-        player.Direction = direction;
+        player.direction = direction;
         player.TurnRight();
 
-        Assert.Equal(expectedDirection, player.Direction);
+        Assert.Equal(expectedDirection, player.direction);
     }
 }

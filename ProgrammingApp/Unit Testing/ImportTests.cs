@@ -83,4 +83,67 @@ public class FileImportTests
     {
         Assert.Throws<FormatException>(() => Parse(text));
     }
+
+    private static string TempFile(params string[] lines)
+    {
+        string path = Path.GetTempFileName();
+        File.WriteAllLines(path, lines);
+        return path;
+    }
+
+
+    [Fact]
+    public void ImportAndRunProgram()
+    {
+        string path = TempFile("Repeat 4 times", "    Move 2", "    Turn Right");
+
+        CommandProgram program = new FileImport().ImportFromTextFile(path);
+        var grid = new Grid();
+        program.Execute(grid);
+
+        Assert.Equal(8, grid.GetTrace().Count);
+        Assert.Equal((0, 0), (grid.GetPlayer().Position.X, grid.GetPlayer().Position.Y));
+    }
+
+    [Fact]
+    public void InvalidFileHasLineNumber()
+    {
+        string path = TempFile("Move 1", "Turn Left", "Fly 3");
+
+        var exception = Assert.Throws<FormatException>(
+            () => new FileImport().ImportFromTextFile(path));
+
+        Assert.Contains("line 3", exception.Message);
+    }
+
+    [Fact]
+    public void ImportedProgramMetrics()
+    {
+        string path = TempFile(
+            "Repeat 2 times",
+            "    Repeat 3 times",
+            "        Move 1",
+            "    Turn Left");
+
+        var metrics = new Metrics(
+            new FileImport().ImportFromTextFile(path).Commands);
+
+        Assert.Equal(4, metrics.CommandCount);
+        Assert.Equal(2, metrics.MaxNestingLevel);
+        Assert.Equal(2, metrics.RepeatCount);
+    }
+
+    [Fact]
+    public void ReachingTargetSolvesExercise()
+    {
+        var grid = new Grid();
+        grid.LoadExercise(TempFile("oooo", "o+oo", "ooox"));
+
+        string program = TempFile("Move 3", "Turn Right", "Move 2");
+
+        new FileImport().ImportFromTextFile(program).Execute(grid);
+
+        Assert.True(grid.IsSuccessful());
+    }
+
 }

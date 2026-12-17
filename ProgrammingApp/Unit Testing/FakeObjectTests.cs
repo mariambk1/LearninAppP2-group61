@@ -70,6 +70,6 @@ public class FakeObjectTests
         var grid = new Grid();
         program.Execute(grid);
 
-        Assert.Equal(2, grid.player.Position.X);
+        Assert.Equal(2, grid.GetPlayer().Position.X);
     }
 }

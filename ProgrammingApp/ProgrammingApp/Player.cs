@@ -4,8 +4,7 @@ public class Player
 {
     private readonly Position position;
     public Position Position { get { return position; } }
-    private Direction direction;
-    public Direction Direction { get { return direction; } }
+    public Direction direction;
     public Grid grid;
 
     public Player()

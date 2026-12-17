@@ -20,7 +20,7 @@ public class GridTests
 
         program.Execute(grid);
 
-        Assert.Equal((7, -3), (grid.player.Position.X, grid.player.Position.Y));
+        Assert.Equal((7, -3), (grid.GetPlayer().Position.X, grid.GetPlayer().Position.Y));
     }
 
     [Fact]
@@ -39,7 +39,7 @@ public class GridTests
 
         program.Execute(grid);
 
-        Assert.Equal((0, 0), (grid.player.Position.X, grid.player.Position.Y));
+        Assert.Equal((0, 0), (grid.GetPlayer().Position.X, grid.GetPlayer().Position.Y));
     }
 
     [Fact]
@@ -62,7 +62,7 @@ public class GridTests
 
         program.Execute(grid);
 
-        Assert.Equal((4, 0), (grid.player.Position.X, grid.player.Position.Y));
+        Assert.Equal((4, 0), (grid.GetPlayer().Position.X, grid.GetPlayer().Position.Y));
     }
 
     [Fact]
@@ -98,7 +98,7 @@ public class GridTests
         grid.LoadExercise(temporaryPath);
         Player player = grid.GetPlayer();
 
-        Assert.Throws<WallAheadError>(() =>
+        Assert.Throws<WallAheadException>(() =>
         {
             player.Move(1);
         });
@@ -121,7 +121,7 @@ public class GridTests
 
         player.TurnLeft();
 
-        Assert.Throws<GridEdgeError>(() =>
+        Assert.Throws<GridEdgeException>(() =>
         {
             player.Move(1);
         });
@@ -148,4 +148,43 @@ public class GridTests
 
         Assert.True(grid.IsSuccessful());
     }
+
+    private static string TempFile(params string[] lines)
+    {
+        string path = Path.GetTempFileName();
+        File.WriteAllLines(path, lines);
+        return path;
+    }
+
+    [Fact]
+    public void WallErrorKeepsTrace()
+    {
+        var grid = new Grid();
+        grid.LoadExercise(TempFile("oo+o", "oooo"));
+
+        string program = TempFile("Move 1", "Turn Left", "Turn Right", "Move 3");
+
+        var imported = new FileImport().ImportFromTextFile(program);
+
+        Assert.Throws<WallAheadException>(() => imported.Execute(grid));
+
+        Assert.Equal(
+            new[] { "Move 1", "Turn left", "Turn right" },
+            grid.GetTrace());
+        Assert.False(grid.IsSuccessful());
+    }
+
+    [Fact]
+    public void RepeatUntilWallStops()
+    {
+        var grid = new Grid();
+        grid.LoadExercise(TempFile("oooooo+", "ooooooo"));
+
+        string program = TempFile("RepeatUntil WallAhead", "    Move 1");
+
+        new FileImport().ImportFromTextFile(program).Execute(grid);
+
+        Assert.Equal((5, 0), (grid.GetPlayer().Position.X, grid.GetPlayer().Position.Y));
+    }
+
 }

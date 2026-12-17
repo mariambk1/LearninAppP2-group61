@@ -42,7 +42,7 @@ public class Grid
     public string GetFinalState()
     {
         return $"\nEnd position is ({player.Position.X},{player.Position.Y}) " +
-               $"while facing {player.Direction.ToString()}.";
+               $"while facing {player.direction.ToString()}.";
     }
 
     public void Reset()
@@ -111,10 +111,10 @@ public class Grid
         int x = player.Position.X;
         int y = player.Position.Y;
 
-        if (player.Direction == Direction.North) y--;
-        if (player.Direction == Direction.East) x++;
-        if (player.Direction == Direction.South) y++;
-        if (player.Direction == Direction.West) x--;
+        if (player.direction == Direction.North) y--;
+        if (player.direction == Direction.East) x++;
+        if (player.direction == Direction.South) y++;
+        if (player.direction == Direction.West) x--;
 
         if (condition == RepeatUntilCondition.WallAhead)
         {

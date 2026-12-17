@@ -31,7 +31,7 @@ public class CommandTests
         TurnCommand command = new(turnDirection);
 
         command.Execute(player, trace);
-        Assert.Equal(expectedDirection, player.Direction);
+        Assert.Equal(expectedDirection, player.direction);
         Assert.Equal(new[] { expectedTrace }, trace);
     }
 
@@ -49,7 +49,7 @@ public class CommandTests
 
         command.Execute(player, trace);
         Assert.Equal((2, 2), (player.Position.X, player.Position.Y));
-        Assert.Equal(Direction.West, player.Direction);
+        Assert.Equal(Direction.West, player.direction);
         Assert.Equal(
             new[] { "Move 2", "Turn right", "Move 2", "Turn right" },
             trace);
@@ -72,7 +72,7 @@ public class CommandTests
         command.Execute(player, trace);
         Assert.Equal((times * 2, 0),
             (player.Position.X, player.Position.Y));
-        Assert.Equal(Direction.East, player.Direction);
+        Assert.Equal(Direction.East, player.direction);
         Assert.Equal(times, trace.Count);
         Assert.All(trace, step => Assert.Equal("Move 2", step));
     }
