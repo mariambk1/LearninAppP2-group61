@@ -1,8 +1,8 @@
 Move 10
-Turn right
+Turn Right
 Repeat 2 times
     Move 5
-    Turn left
+    Turn Left
     Repeat 2 times
         Move 3
     Repeat 4 times

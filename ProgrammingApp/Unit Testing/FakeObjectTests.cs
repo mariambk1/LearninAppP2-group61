@@ -23,11 +23,8 @@ public class FakeObjectTests
 
     private class FakeImport : IProgramImport
     {
-        public string RequestedPath;
-
         public CommandProgram ImportFromTextFile(string filePath)
         {
-            RequestedPath = filePath;
             return new CommandProgram(
                 "fake",
                 new List<ICommand> { new MoveCommand(2) });
@@ -73,6 +70,6 @@ public class FakeObjectTests
         var grid = new Grid();
         program.Execute(grid);
 
-        Assert.Equal(2, grid.GetPlayer().position.X);
+        Assert.Equal(2, grid.player.Position.X);
     }
 }

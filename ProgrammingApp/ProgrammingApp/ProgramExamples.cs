@@ -125,7 +125,7 @@ public static class ProgramExamples
             ObjectType.Basic => basicPrograms,
             ObjectType.Advanced => advancedPrograms,
             ObjectType.Expert => expertPrograms,
-            _ => throw new Exception("Invalid level")
+            _ => throw new InvalidLevelException()
         };
 
         return programs[random.Next(programs.Count)];

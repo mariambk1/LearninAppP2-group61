@@ -9,7 +9,6 @@ public class CommandProgramTests
     {
         var grid = new Grid();
         var player = grid.GetPlayer();
-        var trace = grid.GetTrace();
         var program = new CommandProgram("Path", new List<ICommand>
         {
             new MoveCommand(5),
@@ -21,7 +20,7 @@ public class CommandProgramTests
 
         program.Execute(grid);
 
-        Assert.Equal((7,-3), (player.position.X, player.position.Y));
+        Assert.Equal((7,-3), (player.Position.X, player.Position.Y));
     }
 
     [Fact]
@@ -29,7 +28,6 @@ public class CommandProgramTests
     {
         var grid = new Grid();
         var player = grid.GetPlayer();
-        var trace = grid.GetTrace();
         var program = new CommandProgram("Square", new List<ICommand>
         {
             new RepeatCommand(4, new List<ICommand>
@@ -41,7 +39,7 @@ public class CommandProgramTests
 
         program.Execute(grid);
 
-        Assert.Equal((0,0), (player.position.X, player.position.Y));
+        Assert.Equal((0,0), (player.Position.X, player.Position.Y));
     }
 
     [Fact]
@@ -49,7 +47,6 @@ public class CommandProgramTests
     {
         var grid = new Grid();
         var player = grid.GetPlayer();
-        var trace = grid.GetTrace();
         var program = new CommandProgram("NestedSquare", new List<ICommand>
         {
             new RepeatCommand(2, new List<ICommand>
@@ -65,6 +62,6 @@ public class CommandProgramTests
 
         program.Execute(grid);
 
-        Assert.Equal((4,0), (player.position.X, player.position.Y));
+        Assert.Equal((4,0), (player.Position.X, player.Position.Y));
     }
 }

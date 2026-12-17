@@ -20,7 +20,7 @@ public class GridTests
 
         program.Execute(grid);
 
-        Assert.Equal((7, -3), (grid.GetPlayer().position.X, grid.GetPlayer().position.Y));
+        Assert.Equal((7, -3), (grid.player.Position.X, grid.player.Position.Y));
     }
 
     [Fact]
@@ -39,7 +39,7 @@ public class GridTests
 
         program.Execute(grid);
 
-        Assert.Equal((0, 0), (grid.GetPlayer().position.X, grid.GetPlayer().position.Y));
+        Assert.Equal((0, 0), (grid.player.Position.X, grid.player.Position.Y));
     }
 
     [Fact]
@@ -62,7 +62,7 @@ public class GridTests
 
         program.Execute(grid);
 
-        Assert.Equal((4, 0), (grid.GetPlayer().position.X, grid.GetPlayer().position.Y));
+        Assert.Equal((4, 0), (grid.player.Position.X, grid.player.Position.Y));
     }
 
     [Fact]

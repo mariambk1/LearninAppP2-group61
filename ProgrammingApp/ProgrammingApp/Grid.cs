@@ -5,16 +5,15 @@ namespace ProgrammingApp;
 public class Grid
 {
     private Player player;
-    private List<string> trace;
-    private List<Position> path = new();
+    private readonly List<string> trace;
+    private readonly List<Position> path = new();
     private bool exerciseLoaded = false;
 
     private char[,] cells;
-    public int cols;
-    public int cellWidth;
-    public int cellHeight;
-    public int rows;
-
+    private int cols;
+    public int Cols { get { return cols; } }
+    private int rows;
+    public int Rows { get { return rows; } }
     private int animationIndex = 0;
     public bool IsAnimating => animationIndex < path.Count;
 
@@ -26,8 +25,6 @@ public class Grid
         cols = 5;
         rows = 5;
         cells = new char[5, 5];
-        cellWidth = 120;
-        cellHeight = 120;
 
         path.Add(new Position(0, 0));
     }
@@ -44,8 +41,8 @@ public class Grid
 
     public string GetFinalState()
     {
-        return $"\nEnd position is ({player.position.X},{player.position.Y}) " +
-               $"while facing {player.direction.ToString()}.";
+        return $"\nEnd position is ({player.Position.X},{player.Position.Y}) " +
+               $"while facing {player.Direction.ToString()}.";
     }
 
     public void Reset()
@@ -105,19 +102,19 @@ public class Grid
     public bool IsSuccessful()
     {
         return exerciseLoaded &&
-            !IsOutsideGrid(player.position.X, player.position.Y) &&
-            GetCell(player.position.X, player.position.Y) == 'x';
+            !IsOutsideGrid(player.Position.X, player.Position.Y) &&
+            GetCell(player.Position.X, player.Position.Y) == 'x';
     }
 
     public bool CheckCondition(RepeatUntilCondition condition)
     {
-        int x = player.position.X;
-        int y = player.position.Y;
+        int x = player.Position.X;
+        int y = player.Position.Y;
 
-        if (player.direction == Direction.North) y--;
-        if (player.direction == Direction.East) x++;
-        if (player.direction == Direction.South) y++;
-        if (player.direction == Direction.West) x--;
+        if (player.Direction == Direction.North) y--;
+        if (player.Direction == Direction.East) x++;
+        if (player.Direction == Direction.South) y++;
+        if (player.Direction == Direction.West) x--;
 
         if (condition == RepeatUntilCondition.WallAhead)
         {
@@ -142,7 +139,7 @@ public class Grid
 
     public void AddToPath()
     {
-        path.Add(new Position(player.position.X, player.position.Y));
+        path.Add(new Position(player.Position.X, player.Position.Y));
     }
 
     public void StartAnimation()
@@ -150,8 +147,8 @@ public class Grid
         animationIndex = 0;
         if (path.Count > 0)
         {
-            player.position.X = path[0].X;
-            player.position.Y = path[0].Y;
+            player.Position.X = path[0].X;
+            player.Position.Y = path[0].Y;
         }
     }
 
@@ -159,23 +156,30 @@ public class Grid
     {
         if (animationIndex < path.Count)
         {
-            player.position.X = path[animationIndex].X;
-            player.position.Y = path[animationIndex].Y;
+            player.Position.X = path[animationIndex].X;
+            player.Position.Y = path[animationIndex].Y;
             animationIndex++;
         }
     }
 }
 
-public class WallAheadError : Exception
+public class WallAheadException : Exception
 {
-    public WallAheadError() : base("can't move into a wall.")
+    public WallAheadException() : base("can't move into a wall.")
     {
     }
 }
 
-public class GridEdgeError : Exception
+public class GridEdgeException : Exception
 {
-    public GridEdgeError() : base("can't move outside the grid.")
+    public GridEdgeException() : base("can't move outside the grid.")
+    {
+    }
+}
+
+public class InvalidLevelException : Exception
+{
+    public InvalidLevelException() : base("Invalid level")
     {
     }
 }

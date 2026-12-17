@@ -23,7 +23,7 @@ public class SystemTests
         program.Execute(grid);
 
         Assert.Equal(8, grid.GetTrace().Count);
-        Assert.Equal((0, 0), (grid.GetPlayer().position.X, grid.GetPlayer().position.Y));
+        Assert.Equal((0, 0), (grid.player.Position.X, grid.player.Position.Y));
     }
 
     // User story 2: As a user I want a clear error when my file is wrong, so I can fix it.
@@ -101,6 +101,6 @@ public class SystemTests
 
         new FileImport().ImportFromTextFile(program).Execute(grid);
 
-        Assert.Equal((5, 0), (grid.GetPlayer().position.X, grid.GetPlayer().position.Y));
+        Assert.Equal((5, 0), (grid.player.Position.X, grid.player.Position.Y));
     }
 }

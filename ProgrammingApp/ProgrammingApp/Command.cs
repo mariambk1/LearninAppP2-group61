@@ -32,16 +32,17 @@ public class MoveCommand : ICommand
 
 public class TurnCommand : ICommand
 {
-    public TurnDirection Direction;
+    private readonly TurnDirection direction;
+    public TurnDirection Direction { get { return direction; } }
 
-    public TurnCommand(TurnDirection direction)
+    public TurnCommand(TurnDirection _direction)
     {
-        Direction = direction;
+        direction = _direction;
     }
 
     public void Execute(Player player, List<string> trace)
     {
-        if (Direction == TurnDirection.Left)
+        if (direction == TurnDirection.Left)
         {
             player.TurnLeft();
             trace.Add("Turn left");
@@ -55,7 +56,7 @@ public class TurnCommand : ICommand
 
     public override string ToString()
     {
-        return ($"Turn {Direction}");
+        return ($"Turn {direction}");
     }
 }
 

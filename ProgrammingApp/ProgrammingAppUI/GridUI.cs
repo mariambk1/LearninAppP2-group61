@@ -28,14 +28,12 @@ namespace ProgrammingAppUI
 
             Graphics g = e.Graphics;
             Pen gridPen = new Pen(Color.Gray);
-            int cellWidth = Math.Max(1, (ClientSize.Width - 1) / grid.cols);
-            int cellHeight = Math.Max(1, (ClientSize.Height - 1) / grid.rows);
-            int width = cellWidth * grid.cols;
-            int height = cellHeight * grid.rows;
+            int cellWidth = Math.Max(1, (ClientSize.Width - 1) / grid.Cols);
+            int cellHeight = Math.Max(1, (ClientSize.Height - 1) / grid.Rows);
 
-            for (int y = 0; y < grid.rows; y++)
+            for (int y = 0; y < grid.Rows; y++)
             {
-                for (int x = 0; x < grid.cols; x++)
+                for (int x = 0; x < grid.Cols; x++)
                 {
                     int drawX = x * cellWidth;
                     int drawY = y * cellHeight;
@@ -78,8 +76,8 @@ namespace ProgrammingAppUI
 
             if (player != null)
             {
-                int x = player.position.X;
-                int y = player.position.Y;
+                int x = player.Position.X;
+                int y = player.Position.Y;
                 int drawX = x * cellWidth;
                 int drawY = y * cellHeight;
 

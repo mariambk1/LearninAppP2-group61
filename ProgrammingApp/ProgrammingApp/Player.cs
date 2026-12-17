@@ -2,8 +2,10 @@
 
 public class Player
 {
-    public Position position;
-    public Direction direction;
+    private readonly Position position;
+    public Position Position { get { return position; } }
+    private Direction direction;
+    public Direction Direction { get { return direction; } }
     public Grid grid;
 
     public Player()
@@ -19,22 +21,29 @@ public class Player
             int x = position.X;
             int y = position.Y;
 
-            if (direction == Direction.North)
-                y--;
-            else if (direction == Direction.East)
-                x++;
-            else if (direction == Direction.South)
-                y++;
-            else if (direction == Direction.West)
-                x--;
+            switch (direction)
+            {
+                case Direction.North:
+                    y--;
+                    break;
+                case Direction.East:
+                    x++;
+                    break;
+                case Direction.South:
+                    y++;
+                    break;
+                case Direction.West:
+                    x--;
+                    break;
+            }
 
             if (grid != null && grid.HasExercise())
             {
                 if (grid.IsOutsideGrid(x, y))
-                    throw new GridEdgeError();
+                    throw new GridEdgeException();
 
                 if (grid.IsWall(x, y))
-                    throw new WallAheadError();
+                    throw new WallAheadException();
             }
 
             position.X = x;
